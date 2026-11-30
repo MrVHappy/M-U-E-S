@@ -6377,5 +6377,173 @@ int main(int argc, char*argv[]){
     if(ppu.get_mask() == 0x1E){
         std::cout << "PASS" << std::endl;
     }
+    else{
+        std::cout << "MASK: " << static_cast<int>(ppu.get_mask()) << std::endl;
+        std::cout << "EXPECTED: " << 0x1E << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x2001,0xE7);
+
+    if(ppu.get_mask() == 0xE7){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "MASK: " << static_cast<int>(ppu.get_mask()) << std::endl;
+        std::cout << "EXPECTED: " << 0xE7 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    
+    bus.write(0x2001,0x00);
+
+    if(ppu.get_mask() == 0x00){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "MASK: " << static_cast<int>(ppu.get_mask()) << std::endl;
+        std::cout << "EXPECTED: " << 0x00 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 3 A" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.update_sprite_overflow();
+    ppu.update_sprite_0_hit();
+    ppu.clear_v_blank();
+
+    int result = bus.read(0x2002);
+
+    if(result == 0xE0){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "0x2002 READ: " << result << std::endl;
+        std::cout << "EXPECTED: " << 0xE0 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_sprite_overflow()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "SPRITE OVER FLOW: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_sprite_0_hit()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "SPRITE 0 HIT: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(!ppu.get_v_blank()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V BLANK: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 3 B" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.update_sprite_overflow();
+    ppu.update_sprite_0_hit();
+    ppu.update_v_blank();
+
+    result = bus.read(0x2002);
+
+    if(result == 0x20){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "0x2002 READ: " << result << std::endl;
+        std::cout << "EXPECTED: " << 0x20 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_sprite_overflow()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "SPRITE OVERFLOW: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl; 
+    }
+    if(!ppu.get_sprite_0_hit()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "SPRITE 0 HIT: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE " << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(!ppu.get_v_blank()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V BLANK: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 3 C" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2005,0x55);
+
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.read(0x2002);
+
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 4 A" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2003,0xFE);
+
+    if(ppu.get_oam_adrr() == 0xFE){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "OAM ADDR: " << static_cast<int>(ppu.get_oam_adrr()) << std::endl;
+        std::cout << "EXPECTED: " << 0xFE << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
