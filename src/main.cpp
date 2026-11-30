@@ -6287,5 +6287,95 @@ int main(int argc, char*argv[]){
         std::cout << "FAIL" << std::endl;
     }
 
+
+    std::cout << "PPU REGISTER CORRECTNESS TESTS" << std::endl;
+    std::cout << "TEST 1 A" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2000,0x96);
+
+    if(ppu.get_ctrl() == 0x96){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CTRL REGISTER: " << static_cast<int>(ppu.get_ctrl()) << std::endl;
+        std::cout << "EXPECTED: " << 0x96 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if((ppu.get_t() & 0x0C00) == 0x0800){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AND 0x0C00: " << static_cast<int>(ppu.get_t() & 0x0C00) << std::endl;
+        std::cout << "EXPECTED: " << 0x0800 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_nmi_output()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "NMI OUTPUT: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl; 
+    }
+
+    std::cout << "TEST 1 B" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2000,0x03);
+
+    if(ppu.get_ctrl() == 0x03){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CTRL REGISTER: " << static_cast<int>(ppu.get_ctrl()) << std::endl;
+        std::cout << "EXPECTED: " << 0x03 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if((ppu.get_t() & 0x0C00) == 0x0C00){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AND 0x0C00: " << static_cast<int>(ppu.get_t() & 0x0C00) << std::endl;
+        std::cout << "EXPECTED: " << 0x0C00 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x2000,0x00);
+
+    if(ppu.get_ctrl() == 0x00){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CTRL REGISTER: " << static_cast<int>(ppu.get_ctrl()) << std::endl;
+        std::cout << "EXPECTED: " << 0x00 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if((ppu.get_t() & 0x0C00) == 0x0000){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AND 0x0C00: " << static_cast<int>((ppu.get_t() & 0x0C00)) << std::endl;
+        std::cout << "EXPECTED: " << 0x0000 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 2" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2001,0x1E);
+
+    if(ppu.get_mask() == 0x1E){
+        std::cout << "PASS" << std::endl;
+    }
     return 0;
 }
