@@ -6884,6 +6884,159 @@ int main(int argc, char*argv[]){
     rom.reset_cart();
     ppu.reset_state();
 
-    
+    bus.write(0x2005,0x28);
+
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x2006,0x21);
+
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 10" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2005,0x28);
+
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    result = bus.read(0x2002);
+
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x2006,0x21);
+
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 11 A" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2008,0x96);
+
+    if(ppu.get_ctrl() == 0x96){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CTRL REGISTER: " << static_cast<int>(ppu.get_ctrl()) << std::endl;
+        std::cout << "EXPECTED: " << 0x96 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x2009,0xA5);
+
+    if(ppu.get_ctrl() == 0xA5){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CTRL REGISTER: " << static_cast<int>(ppu.get_ctrl()) << std::endl;
+        std::cout << "EXPECTED: " << 0xA5 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x200B,0xFE);
+
+    if(ppu.get_oam_adrr() == 0xFE){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "OAM ADRR: " << static_cast<int>(ppu.get_oam_adrr()) << std::endl;
+        std::cout << "EXPECTED: " << 0xFE << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x200C,0xAB);
+
+    if(ppu.read_oam_ram(0xFE) == 0xAB){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "OAM RAM 0xAB: " << static_cast<int>(ppu.read_oam_ram(0xFE)) << std::endl;
+        std::cout << "EXPECTED: " << 0xAB << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_oam_adrr() == 0xFF){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "OAM ADRR: " << static_cast<int>(ppu.get_oam_adrr()) << std::endl;
+        std::cout << "EXPECTED: " << 0xFF << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 11 B" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x3456,0x03);
+
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x3456,0x20);
+
+    if(ppu.get_v() == 0x0320){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x0320 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
