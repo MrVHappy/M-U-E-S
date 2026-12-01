@@ -6749,5 +6749,141 @@ int main(int argc, char*argv[]){
     bus.reset_state();
     rom.reset_cart();
     ppu.reset_state();
+
+    bus.write(0x2006,0xFF);
+
+    if((ppu.get_t() & 0x7F00) == 0x3F00){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AND 0x7F00: " << static_cast<int>(ppu.get_t() & 0x7F00) << std::endl;
+        std::cout << "EXPECTED: " << 0x3F00 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 8 A" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2006,0x3F);
+    bus.write(0x2006,0x20);
+
+    if(ppu.get_t() == 0x3F20){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T REGISTER: " << static_cast<int>(ppu.get_t()) << std::endl;
+        std::cout << "EXPECTED: " << 0x3F20 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_v() == 0x3F20){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x3F20 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 8 B" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2006,0xFF);
+    bus.write(0x2006,0xAA);
+
+    if(ppu.get_t() == 0x3FAA){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T REGISTER: " << static_cast<int>(ppu.get_t()) << std::endl;
+        std::cout << "EXPECTED: " << 0x3FAA << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_v() == 0x3FAA){
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x3FAA << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 9 A" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2006,0x21);
+
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x2005,0x40);
+
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_fine_x() == 0x00){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "FINE X: " << static_cast<int>(ppu.get_fine_x()) << std::endl;
+        std::cout << "EXPECTED: " << 0x00 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if((ppu.get_t() & 0x001F) == 0x0008){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AND 0x001F: " << static_cast<int>(ppu.get_t() & 0x001F) << std::endl;
+        std::cout << "EXPECTED: " << 0x0008 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 9 B" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    
     return 0;
 }
