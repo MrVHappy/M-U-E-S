@@ -6682,6 +6682,72 @@ int main(int argc, char*argv[]){
     }
     else{
         std::cout << "T AND 0x001F: " << static_cast<int>(ppu.get_t() & 0x001F) << std::endl;
+        std::cout << "EXPECTED: " << 0x0005 << std::endl;
+        std::cout << "FAIL" << std::endl;
     }
+    if(ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 6" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    bus.write(0x2005,0x2D);
+    bus.write(0x2005,0xB6);
+
+    if(ppu.get_fine_x() == 0x05){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "FINE X" << static_cast<int>(ppu.get_fine_x()) << std::endl;
+        std::cout << "EXPECTED: " << 0x05 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if((ppu.get_t() & 0x001F) == 0x0005){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AND 0x001F: " << static_cast<int>(ppu.get_t() & 0x001F) << std::endl;
+        std::cout << "EXPECTED: " << 0x0005 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if((ppu.get_t() & 0x03E0) == 0x02C0){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AND 0x03E0: " << static_cast<int>(ppu.get_t() & 0x03E0) << std::endl;
+        std::cout << "EXPECTED: " << 0x02C0 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if((ppu.get_t() & 0x7000) == 0x6000){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "T AMD 0x7000: " << static_cast<int>(ppu.get_t() & 0x03E0) << std::endl;
+        std::cout << "EXPECTED: " << 0x6000 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(!ppu.get_write_toggle()){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "WRITE TOGGLE: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 7" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
     return 0;
 }
