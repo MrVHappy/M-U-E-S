@@ -7046,5 +7046,97 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: FALSE" << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "CHR MEMORY MAPPING TESTS" << std::endl;
+    std::cout << "TEST 1" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x0000,12);
+    rom.get_mapper_info().write_CHR(0x0100,34);
+    rom.get_mapper_info().write_CHR(0x1000,56);
+    rom.get_mapper_info().write_CHR(0x1FFF,78);
+
+    rom.set_CHR(1);
+
+    if(rom.get_mapper_info().read_CHR(0x0000) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CHR @ 0x0000: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x0000)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(rom.get_mapper_info().read_CHR(0x0100) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CHR @ 0x0100: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x0100)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(rom.get_mapper_info().read_CHR(0x1000) == 56){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CHR @ 0x1000: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x1000)) << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(rom.get_mapper_info().read_CHR(0x1FFF) == 78){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CHR @ 0x1FFF: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x1FFF)) << std::endl;
+        std::cout << "EXPECTED: " << 78 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 2" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x0000,12);
+    rom.get_mapper_info().write_CHR(0x1000,34);
+    rom.get_mapper_info().write_CHR(0x1FFF,56);
+
+    rom.set_CHR(1);
+
+    rom.get_mapper_info().write_CHR(0x0000,0xAA);
+    rom.get_mapper_info().write_CHR(0x1000,0xBB);
+    rom.get_mapper_info().write_CHR(0x1FFF,0xCC);
+
+    if(rom.get_mapper_info().read_CHR(0x0000) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CHR @ 0x0000: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x0000)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(rom.get_mapper_info().read_CHR(0x0100) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CHR @ 0x0100: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x0100)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(rom.get_mapper_info().read_CHR(0x1000) == 56){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "CHR @ 0x1000: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x1000)) << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
