@@ -7416,5 +7416,52 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x2001 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "NAMETABLE MEMORY MAPPING TESTS" << std::endl;
+    std::cout << "TEST 1" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_header(0);
+
+    ppu.write_vram(0x2000,12);
+
+    if(ppu.read_vram(0x2000) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 0x2000: " << static_cast<int>(ppu.read_vram(0x2000)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.read_vram(0x2400) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 0x2400: " << static_cast<int>(ppu.read_vram(0x2400)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_vram(0x2800,34);
+
+    if(ppu.read_vram(0x2800) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 0x2800: " << static_cast<int>(ppu.read_vram(0x2800)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.read_vram(0x2C00) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 0x2C00: " << static_cast<int>(ppu.read_vram(0x2C00)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
