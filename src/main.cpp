@@ -6413,7 +6413,7 @@ int main(int argc, char*argv[]){
 
     ppu.update_sprite_overflow();
     ppu.update_sprite_0_hit();
-    ppu.clear_v_blank();
+    ppu.update_v_blank();
 
     int result = bus.read(0x2002);
 
@@ -6465,8 +6465,6 @@ int main(int argc, char*argv[]){
     ppu.reset_state();
 
     ppu.update_sprite_overflow();
-    ppu.update_sprite_0_hit();
-    ppu.update_v_blank();
 
     result = bus.read(0x2002);
 
@@ -6586,31 +6584,12 @@ int main(int argc, char*argv[]){
 
     bus.write(0x2004,0xCD);
 
-    if(ppu.read_oam_ram(0xFF) == 0xCD){
-        std::cout << "PASS" << std::endl;
-    }
-    else{
-        std::cout << "OAM RAM 0xFF: " << static_cast<int>(ppu.read_oam_ram(0xFF)) << std::endl;
-        std::cout << "EXPECTED: " << 0xCD << std::endl;
-        std::cout << "FAIL" << std::endl;
-    }
-    if(ppu.get_oam_adrr() == 0x00){
-        std::cout << "PASS" << std::endl;
-    }
-    else{
-        std::cout << "OAM ADRR: " << static_cast<int>(ppu.get_oam_adrr()) << std::endl;
-        std::cout << "EXPECTED: " << 0x00 << std::endl;
-        std::cout << "FAIL" << std::endl;
-    }
-
-    bus.write(0x2004,0xEF);
-    
-    if(ppu.read_oam_ram(0x00) == 0xEF){
+    if(ppu.read_oam_ram(0x00) == 0xCD){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "OAM RAM 0x00: " << static_cast<int>(ppu.read_oam_ram(0x00)) << std::endl;
-        std::cout << "EXPECTED: " << 0xEF << std::endl;
+        std::cout << "EXPECTED: " << 0xCD << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     if(ppu.get_oam_adrr() == 0x01){
@@ -6619,6 +6598,25 @@ int main(int argc, char*argv[]){
     else{
         std::cout << "OAM ADRR: " << static_cast<int>(ppu.get_oam_adrr()) << std::endl;
         std::cout << "EXPECTED: " << 0x01 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    bus.write(0x2004,0xEF);
+    
+    if(ppu.read_oam_ram(0x01) == 0xEF){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "OAM RAM 0x01: " << static_cast<int>(ppu.read_oam_ram(0x01)) << std::endl;
+        std::cout << "EXPECTED: " << 0xEF << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_oam_adrr() == 0x02){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "OAM ADRR: " << static_cast<int>(ppu.get_oam_adrr()) << std::endl;
+        std::cout << "EXPECTED: " << 0x02 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
 
@@ -6642,13 +6640,13 @@ int main(int argc, char*argv[]){
 
     bus.write(0x2003,0x20);
 
-    result = bus.read(0x2003);
+    result = bus.read(0x2004);
 
-    if(result = 0xAB){
+    if(result == 0xAB){
         std::cout << "PASS" << std::endl;
     }
     else{
-        std::cout << "READ 0x2003: " << result << std::endl;
+        std::cout << "READ 0x2004: " << result << std::endl;
         std::cout << "EXPECTED: " << 0xAB << std::endl;
         std::cout << "FAIL" << std::endl;
     }
@@ -6731,7 +6729,7 @@ int main(int argc, char*argv[]){
         std::cout << "PASS" << std::endl;
     }
     else{
-        std::cout << "T AMD 0x7000: " << static_cast<int>(ppu.get_t() & 0x03E0) << std::endl;
+        std::cout << "T AND 0x7000: " << static_cast<int>(ppu.get_t() & 0x7000) << std::endl;
         std::cout << "EXPECTED: " << 0x6000 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
@@ -6821,6 +6819,9 @@ int main(int argc, char*argv[]){
         std::cout << "FAIL" << std::endl;
     }
     if(ppu.get_v() == 0x3FAA){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
         std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
         std::cout << "EXPECTED: " << 0x3FAA << std::endl;
         std::cout << "FAIL" << std::endl;
@@ -6830,7 +6831,7 @@ int main(int argc, char*argv[]){
     }
     else{
         std::cout << "WRITE TOGGLE: TRUE" << std::endl;
-        std::cout << "EXPECTED: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
         std::cout << "FAIL" << std::endl;
     }
 
@@ -6869,12 +6870,12 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x00 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if((ppu.get_t() & 0x001F) == 0x0008){
+    if((ppu.get_t() & 0x03E0) == 0x0100){
         std::cout << "PASS" << std::endl;
     }
     else{
-        std::cout << "T AND 0x001F: " << static_cast<int>(ppu.get_t() & 0x001F) << std::endl;
-        std::cout << "EXPECTED: " << 0x0008 << std::endl;
+        std::cout << "T AND 0x03E0: " << static_cast<int>(ppu.get_t() & 0x03E0) << std::endl;
+        std::cout << "EXPECTED: " << 0x0100 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
 
@@ -6964,11 +6965,11 @@ int main(int argc, char*argv[]){
 
     bus.write(0x2009,0xA5);
 
-    if(ppu.get_ctrl() == 0xA5){
+    if(ppu.get_mask() == 0xA5){
         std::cout << "PASS" << std::endl;
     }
     else{
-        std::cout << "CTRL REGISTER: " << static_cast<int>(ppu.get_ctrl()) << std::endl;
+        std::cout << "MASK REGISTER: " << static_cast<int>(ppu.get_mask()) << std::endl;
         std::cout << "EXPECTED: " << 0xA5 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
@@ -6990,7 +6991,7 @@ int main(int argc, char*argv[]){
         std::cout << "PASS" << std::endl;
     }
     else{
-        std::cout << "OAM RAM 0xAB: " << static_cast<int>(ppu.read_oam_ram(0xFE)) << std::endl;
+        std::cout << "OAM RAM 0xFE: " << static_cast<int>(ppu.read_oam_ram(0xFE)) << std::endl;
         std::cout << "EXPECTED: " << 0xAB << std::endl;
         std::cout << "FAIL" << std::endl;
     }

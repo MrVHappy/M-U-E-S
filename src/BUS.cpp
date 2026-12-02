@@ -55,10 +55,9 @@
                     uint8_t ppu_status = 0;
                     ppu_status = ppu_status | status_change;
                     this->ppu->set_status(ppu_status);
-                    // clear the v blank and write toggle and sprite 0 hit
+                    // clear the v blank and write toggle and keep value of sprite 0 hit
                     this->ppu->clear_v_blank();
                     this->ppu->clear_write_toggle();
-                    this->ppu->clear_sprite_0_hit();
                     this->ppu->update_nmi();
                     // PPU status register
                     return ppu_status;
@@ -154,7 +153,7 @@
                     // perform a left shift by 10
                     name_table_val = name_table_val << 10;
                     // mask t to clear bits 10 and 11
-                    uint16_t new_t = this->ppu->get_t() & 0b111100111111111;
+                    uint16_t new_t = this->ppu->get_t() & 0b1111001111111111;
                     // update t
                     new_t = name_table_val | new_t;
                     this->ppu->set_t(new_t);
