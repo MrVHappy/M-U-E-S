@@ -7105,7 +7105,7 @@ int main(int argc, char*argv[]){
     rom.set_CHR(0);
 
     rom.get_mapper_info().write_CHR(0x0000,12);
-    rom.get_mapper_info().write_CHR(0x1000,34);
+    rom.get_mapper_info().write_CHR(0x0100,34);
     rom.get_mapper_info().write_CHR(0x1FFF,56);
 
     rom.set_CHR(1);
@@ -7130,7 +7130,7 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 34 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(rom.get_mapper_info().read_CHR(0x1000) == 56){
+    if(rom.get_mapper_info().read_CHR(0x1FFF) == 56){
         std::cout << "PASS" << std::endl;
     }
     else{
@@ -7312,7 +7312,7 @@ int main(int argc, char*argv[]){
     }
     else{
         std::cout << "CHR @ 0x1000: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x1000)) << std::endl;
-        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     if(rom.get_mapper_info().read_CHR(0x1FFF) == 56){
@@ -7321,6 +7321,99 @@ int main(int argc, char*argv[]){
     else{
         std::cout << "CHR @ 0x1FFF: " << static_cast<int>(rom.get_mapper_info().read_CHR(0x1FFF)) << std::endl;
         std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 6 A" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x0000,12);
+    ppu.set_v(0);
+
+    bus.read(0x2007);
+    result = bus.read(0x2007);
+
+    if(result == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "RESULT: " << result << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_v() == 2){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 2 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 6 B" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x1000,56);
+    ppu.set_v(0x1000);
+
+    bus.read(0x2007);
+    result = bus.read(0x2007);
+
+    if(result == 56){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "RESULT: " << result << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_v() == 0x1002){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x1002 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 6 C" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x1FFF,78);
+    ppu.set_v(0x1FFF);
+
+    bus.read(0x2007);
+    result = bus.read(0x2007);
+
+    if(result == 78){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "RESULT: " << result << std::endl;
+        std::cout << "EXPECTED: " << 78 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_v() == 0x2001){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x2001 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     return 0;
