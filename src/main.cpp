@@ -324,12 +324,15 @@ int main(int argc, char*argv[]){
         std::cout << "PASS" << std::endl;
     }
     else{
+        
         std::cout << "FAIL" << std::endl;
     }
-    if(!ppu.get_sprite_0_hit()){
+    if(ppu.get_sprite_0_hit()){
         std::cout << "PASS" << std::endl;
     }
     else{
+        std::cout << "SPRITE 0 HIT: FALSE" << std::endl;
+        std::cout << "EXPECTED: TRUE" << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     if(!ppu.get_v_blank()){
@@ -337,13 +340,15 @@ int main(int argc, char*argv[]){
     }
     else{
         std::cout << "V BLANK: TRUE" << std::endl;
+        std::cout << "EXPECTED: FALSE" << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(ppu.get_status() == 0x20){
+    if(ppu.get_status() == 0x60){
         std::cout << "PASS" << std::endl;
     }
     else{
-        
+        std::cout << "STATUS: " << static_cast<int>(ppu.get_status()) << std::endl;
+        std::cout << "EXPECTED: " << 0x60 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
 
