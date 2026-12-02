@@ -155,13 +155,13 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x40 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(!ppu.get_sprite_0_hit()){
+    if(ppu.get_sprite_0_hit()){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "FAIL" << std::endl;
     }
-    if(ppu.get_status() == 0){
+    if(ppu.get_status() == 0x40){
         std::cout << "PASS" << std::endl;
     }
     else{
@@ -172,7 +172,7 @@ int main(int argc, char*argv[]){
 
     status = bus.read(0x2002);
 
-    if(status == 0){
+    if(status == 0x40){
         std::cout << "PASS" << std::endl;
     }
     else{
@@ -336,13 +336,15 @@ int main(int argc, char*argv[]){
         std::cout << "PASS" << std::endl;
     }
     else{
+        std::cout << "V BLANK: TRUE" << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     if(ppu.get_status() == 0x20){
         std::cout << "PASS" << std::endl;
     }
     else{
-        std::cout << "FAIL:" << std::endl;
+        
+        std::cout << "FAIL" << std::endl;
     }
 
     std::cout << "TEST 5" << std::endl;
