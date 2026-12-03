@@ -7704,12 +7704,12 @@ int main(int argc, char*argv[]){
     ppu.write_vram(0x2800,56);
     ppu.write_vram(0x2C00,78);
 
-    if(ppu.read_vram(0x3000) == 12){
+    if(ppu.read_vram(0x3000) == 34){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "VRAM @ 0x3000: " << static_cast<int>(ppu.read_vram(0x3000)) << std::endl;
-        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     if(ppu.read_vram(0x3400) == 34){
@@ -7720,12 +7720,12 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 34 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(ppu.read_vram(0x3800) == 56){
+    if(ppu.read_vram(0x3800) == 78){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "VRAM @ 0x3800: " << static_cast<int>(ppu.read_vram(0x3800)) << std::endl;
-        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "EXPECTED: " << 78 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     if(ppu.read_vram(0x3C00) == 78){
@@ -7750,36 +7750,36 @@ int main(int argc, char*argv[]){
     ppu.write_vram(0x2800,56);
     ppu.write_vram(0x2C00,78);
 
-    if(ppu.read_vram(0x3000) == 12){
+    if(ppu.read_vram(0x3000) == 56){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "VRAM @ 0x3000: " << static_cast<int>(ppu.read_vram(0x3000)) << std::endl;
-        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(ppu.read_vram(0x3400) == 34){
+    if(ppu.read_vram(0x3400) == 78){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "VRAM @ 0x3400: " << static_cast<int>(ppu.read_vram(0x3400)) << std::endl;
-        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "EXPECTED: " << 78 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(ppu.read_vram(0x3800) == 12){
+    if(ppu.read_vram(0x3800) == 56){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "VRAM @ 0x3800: " << static_cast<int>(ppu.read_vram(0x3800)) << std::endl;
-        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(ppu.read_vram(0x3C00) == 34){
+    if(ppu.read_vram(0x3C00) == 78){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "VRAM @ 0x3C00: " << static_cast<int>(ppu.read_vram(0x3C00)) << std::endl;
-        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "EXPECTED: " << 78 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
 
@@ -7862,6 +7862,57 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 22 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    ppu.write_vram(0x3EFF,33);
+
+    if(ppu.read_vram(0x3EFF) == 33){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 3EFF: " << static_cast<int>(ppu.read_vram(0x3EFF)) << std::endl;
+        std::cout << "EXPECTED: " << 33 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_vram(0x3EFE,44);
     
+    if(ppu.read_vram(0x3EFE) == 44){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 0x3EFE: " << static_cast<int>(ppu.read_vram(0x3EFE)) << std::endl;
+        std::cout << "EXPECTED: " << 44 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 6" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_header(1);
+
+    ppu.write_vram(0x2EFF,12);
+
+    if(ppu.read_vram(0x3EFF) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 0x3EFF: " << static_cast<int>(ppu.read_vram(0x3EFF)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_vram(0x3F00,34);
+
+    if(ppu.read_vram(0x2F00) == 0){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "VRAM @ 0x2F00: " << static_cast<int>(ppu.read_vram(0x2F00)) << std::endl;
+        std::cout << "EXPECTED: " << 0 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
