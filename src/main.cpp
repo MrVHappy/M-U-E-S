@@ -8225,5 +8225,21 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 42 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "BACKGROUND PATTERN FETCHING TESTS" << std::endl;
+    std::cout << "TEST 1" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_dot_count(5);
+    ppu.set_v(0x5000);
+
+    
+
     return 0;
 }
