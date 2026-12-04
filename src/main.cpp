@@ -7914,5 +7914,256 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "PPU PALLETE RAM CORRECTNESS TESTS" << std::endl;
+    std::cout << "TEST 1" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.write_pal_ram(0x3F00,12);
+
+    if(ppu.read_pal_ram(0x3F00) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F00: " << static_cast<int>(ppu.read_pal_ram(0x3F00)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F01,34);
+
+    if(ppu.read_pal_ram(0x3F01) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F01: " << static_cast<int>(ppu.read_pal_ram(0x3F01)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F1F,56);
+
+    if(ppu.read_pal_ram(0x3F1F) == 56){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F1F: " << static_cast<int>(ppu.read_pal_ram(0x3F1F)) << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 2" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.write_pal_ram(0x3F00,12);
+    
+    if(ppu.read_pal_ram(0x3F10) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F10: " << static_cast<int>(ppu.read_pal_ram(0x3F10)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F10,34);
+
+    if(ppu.read_pal_ram(0x3F00) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PPU PAL RAM @ 0x3F00: " << static_cast<int>(ppu.read_pal_ram(0x3F00)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 3" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.write_pal_ram(0x3F04,12);
+
+    if(ppu.read_pal_ram(0x3F14) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F14: " << static_cast<int>(ppu.read_pal_ram(0x3F14)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F14,34);
+
+    if(ppu.read_pal_ram(0x3F04) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F04: " << static_cast<int>(ppu.read_pal_ram(0x3F04)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F08,56);
+
+    if(ppu.read_pal_ram(0x3F18) == 56){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F18: " << static_cast<int>(ppu.read_pal_ram(0x3F18)) << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F18,78);
+
+    if(ppu.read_pal_ram(0x3F08) == 78){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F08: " << static_cast<int>(ppu.read_pal_ram(0x3F08)) << std::endl;
+        std::cout << "EXPECTED: " << 78 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F0C,90);
+
+    if(ppu.read_pal_ram(0x3F1C) == 90){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F1C: " << static_cast<int>(ppu.read_pal_ram(0x3F1C)) << std::endl;
+        std::cout << "EXPECTED: " << 90 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F1C,21);
+
+    if(ppu.read_pal_ram(0x3F0C) == 21){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F0C: " << static_cast<int>(ppu.read_pal_ram(0x3F0C)) << std::endl;
+        std::cout << "EXPECTED: " << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 4" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.write_pal_ram(0x3F00,12);
+
+    if(ppu.read_pal_ram(0x3F20) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F20: " << static_cast<int>(ppu.read_pal_ram(0x3F20)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.read_pal_ram(0x3F40) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F40: " << static_cast<int>(ppu.read_pal_ram(0x3F40)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.read_pal_ram(0x3F80) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F80: " << static_cast<int>(ppu.read_pal_ram(0x3F80)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.read_pal_ram(0x3FC0) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3FC0: " << static_cast<int>(ppu.read_pal_ram(0x3FC0)) << std::endl;
+        std::cout << "EXPECTED: " << 0x3FC0 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F01,34);
+
+    if(ppu.read_pal_ram(0x3F21) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F01: " << static_cast<int>(ppu.read_pal_ram(0x3F21)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F1F,34);
+
+    if(ppu.read_pal_ram(0x3FFF) == 56){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3FFF: " << static_cast<int>(ppu.read_pal_ram(0x3FFF)) << std::endl;
+        std::cout << "EXPECTED: " << 56 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F20,78);
+
+    if(ppu.read_pal_ram(0x3F00) == 78){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F00: " << static_cast<int>(ppu.read_pal_ram(0x3F00)) << std::endl;
+        std::cout << "EXPECTED: " << 78 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 5" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.write_pal_ram(0x3F00,12);
+
+    if(ppu.read_pal_ram(0x3F00) == 12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F00: " << static_cast<int>(ppu.read_pal_ram(0x3F00)) << std::endl;
+        std::cout << "EXPECTED: " << 12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F1F,34);
+
+    if(ppu.read_pal_ram(0x3F1F) == 34){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F1F: " << static_cast<int>(ppu.read_pal_ram(0x3F1F)) << std::endl;
+        std::cout << "EXPECTED: " << 34 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.write_pal_ram(0x3F20,56);
+
+    if(ppu.read_pal_ram(0x3F20) == 56){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL RAM @ 0x3F20: " << static_cast<int>(ppu.read_pal_ram(0x3F20)) <<std::endl;
+    }
     return 0;
 }
