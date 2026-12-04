@@ -8239,7 +8239,119 @@ int main(int argc, char*argv[]){
     ppu.set_dot_count(5);
     ppu.set_v(0x5000);
 
-    
+    ppu.write_tile_buffer(0,0x2A);
 
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x02A0,0xA5);
+    
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0xA5){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0xA5 << std::endl;
+        std::cout << "FAIL" << std::endl; 
+    }
+
+    std::cout << "TEST 2" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.set_ctrl(0x10);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_dot_count(5);
+    ppu.set_v(0);
+
+    ppu.write_tile_buffer(0,0x2A);
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x12A0,0x5A);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x5A){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTREN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x5A << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 3" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_dot_count(7);
+    ppu.set_v(0);
+
+    ppu.write_tile_buffer(0,0x2A);
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x02A8,0xC3);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0xC3){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0xC3 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 4" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.set_ctrl(0x10);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_dot_count(7);
+    ppu.set_v(0);
+
+    ppu.write_tile_buffer(0,0x2A);
+
+    rom.set_CHR(0);
+
+    rom.get_mapper_info().write_CHR(0x12A8,0x96);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x96){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x96 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 5" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
     return 0;
 }
