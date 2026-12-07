@@ -8353,5 +8353,136 @@ int main(int argc, char*argv[]){
 
     ppu.set_mask(0x08);
     ppu.set_scan_ln_count(0);
+    ppu.set_ctrl(0);
+
+    ppu.write_tile_buffer(0,0x2A);
+
+    ppu.set_dot_count(5);
+    ppu.set_v(0);
+
+    rom.get_mapper_info().write_CHR(0x02A0,0x10);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x10){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x10 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.set_dot_count(5);
+    ppu.set_v(0x1000);
+
+    rom.get_mapper_info().write_CHR(0x02A1,0x11);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x11){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x11 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.set_dot_count(5);
+    ppu.set_v(0x2000);
+
+    rom.get_mapper_info().write_CHR(0x02A2,0x12);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x12){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x12 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.set_dot_count(5);
+    ppu.set_v(0x3000);
+
+    rom.get_mapper_info().write_CHR(0x02A3,0x13);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x13){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x13 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.set_dot_count(5);
+    ppu.set_v(0x4000);
+
+    rom.get_mapper_info().write_CHR(0x02A4,0x14);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x14){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x14 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.set_dot_count(5);
+    ppu.set_v(0x5000);
+
+    rom.get_mapper_info().write_CHR(0x02A5,0x15);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x15){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x15 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    ppu.set_dot_count(5);
+    ppu.set_v(0x6000);
+
+    rom.get_mapper_info().write_CHR(0x02A6,0x16);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x16){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x16 << std::endl;
+        std::cout << "FAIL" << std::endl; 
+    }
+    
+    ppu.set_dot_count(5);
+    ppu.set_v(0x7000);
+
+    rom.get_mapper_info().write_CHR(0x2007,0x17);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_low() == 0x17){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN LOW: " << static_cast<int>(ppu.get_pattern_low()) << std::endl;
+        std::cout << "EXPECTED: " << 0x17 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
