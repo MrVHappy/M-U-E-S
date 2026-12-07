@@ -8243,7 +8243,7 @@ int main(int argc, char*argv[]){
 
     rom.set_CHR(0);
 
-    rom.get_mapper_info().write_CHR(0x02A0,0xA5);
+    rom.get_mapper_info().write_CHR(0x02A5,0xA5);
     
     ppu.tick();
 
@@ -8472,7 +8472,7 @@ int main(int argc, char*argv[]){
     ppu.set_dot_count(5);
     ppu.set_v(0x7000);
 
-    rom.get_mapper_info().write_CHR(0x2007,0x17);
+    rom.get_mapper_info().write_CHR(0x02A7,0x17);
 
     ppu.tick();
 
