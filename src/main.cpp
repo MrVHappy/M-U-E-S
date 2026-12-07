@@ -8632,5 +8632,59 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x27 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "BACKGROUND ATTRIBUTE FETCHING TESTS" << std::endl;
+    std::cout << "TESTS 1" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_dot_count(3);
+    
+    ppu.set_v(0x0000);
+
+    ppu.write_vram(0x23C0,0xE4);
+
+    ppu.tick();
+
+    if(ppu.get_attribute_buffer()[0] == 0xE4){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "ATTRIBUTE: " << static_cast<int>(ppu.get_attribute_buffer()[0]) << std::endl;
+        std::cout << "EXPECTED: " << 0xE4 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 2" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_dot_count(3);
+
+    ppu.set_v(0x0004);
+
+    ppu.write_vram(0x23C1,0xA5);
+
+    ppu.tick();
+
+    if(ppu.get_attribute_buffer()[0] == 0xA5){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "ATTRIBUTE: " << static_cast<int>(ppu.get_attribute_buffer()[0]) << std::endl;
+        std::cout << "EXPECTED: " << 0xA5 << std::endl;
+    }
     return 0;
 }
