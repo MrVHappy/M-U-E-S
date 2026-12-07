@@ -8484,5 +8484,117 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x17 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "PATTERN HIGH FINE Y EXTRACTION TESTS" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.write_tile_buffer(0,0x2A);
+
+    std::cout << "TEST 1" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x0000);
+
+    rom.get_mapper_info().write_CHR(0x02A8,0x20);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x20){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x20 << std::endl; 
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 2" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x1000);
+
+    rom.get_mapper_info().write_CHR(0x02A9,0x21);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x21){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x21 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 3" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x2000);
+
+    rom.get_mapper_info().write_CHR(0x02AA,0x22);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x22){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x22 << std::endl;
+    }
+
+    std::cout << "TEST 4" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x3000);
+
+    rom.get_mapper_info().write_CHR(0x02AB,0x23);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x23){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x23 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 5" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x4000);
+
+    rom.get_mapper_info().write_CHR(0x02AC,0x24);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x24){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x24 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 6" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x5000);
+
+    rom.get_mapper_info().write_CHR(0x02AD,0x25);
+    
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x25){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERB HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+    }
     return 0;
 }
