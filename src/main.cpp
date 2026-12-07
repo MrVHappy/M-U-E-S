@@ -8594,7 +8594,43 @@ int main(int argc, char*argv[]){
         std::cout << "PASS" << std::endl;
     }
     else{
-        std::cout << "PATTERB HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x25 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 7" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x6000);
+
+    rom.get_mapper_info().write_CHR(0x02AE,0x26);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x26){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x26 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 8" << std::endl;
+    ppu.set_dot_count(7);
+    ppu.set_v(0x7000);
+
+    rom.get_mapper_info().write_CHR(0x02AF,0x27);
+
+    ppu.tick();
+
+    if(ppu.get_pattern_high() == 0x27){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PATTERN HIGH: " << static_cast<int>(ppu.get_pattern_high()) << std::endl;
+        std::cout << "EXPECTED: " << 0x27 << std::endl;
+        std::cout << "FAIL" << std::endl;
     }
     return 0;
 }
