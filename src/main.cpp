@@ -8993,5 +8993,34 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x02 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "TEST 4" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+
+    ppu.set_v(0x0008);
+    ppu.write_vram(0x23C2,0xB1);
+    ppu.set_dot_count(19);
+    ppu.tick();
+
+    ppu.set_v(0x0008);
+    ppu.set_dot_count(24);
+    ppu.tick();
+
+    if(ppu.get_pal_state() == 0x01){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL STATE: " << static_cast<int>(ppu.get_pal_state()) << std::endl;
+        std::cout << "EXPECTED: " << 0x01 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
