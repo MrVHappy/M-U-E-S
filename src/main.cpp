@@ -9022,5 +9022,111 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x01 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
+
+    std::cout << "BACKGROUND ATTRIBUTE FETCHING TESTS" << std::endl;
+    std::cout << "TEST 1" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_v(0x0000);
+    ppu.write_vram(0x23C0,0xE4);
+
+    ppu.set_dot_count(3);
+    ppu.tick();
+    ppu.set_dot_count(8);
+    ppu.tick();
+
+    if(ppu.get_attribute_buffer()[0] == 0xE4){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "ATTRIBUTE: " << static_cast<int>(ppu.get_attribute_buffer()[0]) << std::endl;
+        std::cout << "EXPECTED: " << 0xE4 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_pal_state() == 0x00){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL STATE: " << static_cast<int>(ppu.get_pal_state()) << std::endl;
+        std::cout << "EXPECTED: " << 0x00 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 2" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_v(0x0002);
+    ppu.write_vram(0x23C0,0xE4);
+
+    ppu.set_dot_count(3);
+    ppu.tick();
+    ppu.set_dot_count(8);
+    ppu.tick();
+
+    if(ppu.get_attribute_buffer()[0] == 0xE4){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "ATTRIBUTE: " << static_cast<int>(ppu.get_attribute_buffer()[0]) << std::endl;
+        std::cout << "EXPECTED: " << 0x01 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_pal_state() == 0x01){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL STATE: " << static_cast<int>(ppu.get_pal_state()) << std::endl;
+        std::cout << "EXPECTED: " << 0x01 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 4" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+    ppu.set_ctrl(0x00);
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_v(0x0040);
+    ppu.write_vram(0x23C0,0xE4);
+
+    ppu.set_dot_count(3);
+    ppu.tick();
+    ppu.set_dot_count(8);
+    ppu.tick();
+
+    if(ppu.get_attribute_buffer()[0] == 0xE4){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "ATTRIBUTE: " << static_cast<int>(ppu.get_attribute_buffer()[0]) << std::endl;
+        std::cout << "EXPECTED: " << 0xE4 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_pal_state() == 0x02){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL STATE: " << static_cast<int>(ppu.get_pal_state());
+        std::cout << "EXPECTED: " << 0x02 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
     return 0;
 }
