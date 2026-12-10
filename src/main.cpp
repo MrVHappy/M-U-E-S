@@ -9226,12 +9226,12 @@ int main(int argc, char*argv[]){
         std::cout << "EXPECTED: " << 0x56 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
-    if(ppu.get_pal_state() == 0x01){
+    if(ppu.get_pal_state() == 0x02){
         std::cout << "PASS" << std::endl;
     }
     else{
         std::cout << "PAL STATE: " << static_cast<int>(ppu.get_pal_state()) << std::endl;
-        std::cout << "EXPECTED: " << 0x01 << std::endl;
+        std::cout << "EXPECTED: " << 0x02 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
 
@@ -9247,8 +9247,9 @@ int main(int argc, char*argv[]){
 
     ppu.set_v(0x0004);
     ppu.write_vram(0x23C1,0xB7);
-
     ppu.set_dot_count(11);
+    ppu.tick();
+    ppu.set_dot_count(16);
     ppu.tick();
 
     if(ppu.get_attribute_buffer()[1] == 0xB7){
@@ -9257,6 +9258,14 @@ int main(int argc, char*argv[]){
     else{
         std::cout << "ATTRIBUTE 1: " << static_cast<int>(ppu.get_attribute_buffer()[1]) << std::endl;
         std::cout << "EXPECTED: " << 0xB7 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+    if(ppu.get_pal_state() == 0x03){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "PAL STATE: " << static_cast<int>(ppu.get_pal_state()) << std::endl;
+        std::cout << "EXPECTED: " << 0x03 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     return 0;
