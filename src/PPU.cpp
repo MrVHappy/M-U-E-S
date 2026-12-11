@@ -465,7 +465,7 @@ void PPU::tick(){
                 // extract the tile number from the tile buffer at tile index
                 uint8_t tile_num = tile_buffer[tile_index];
                 // extract fine y from v register
-                uint8_t fine_y = (this->v & 0b11100000000000) >> 12;
+                uint8_t fine_y = (this->v & 0b111000000000000) >> 12;
                 // calculate the low byte
                 uint16_t low_addr;
                 if(bit_4){
@@ -563,7 +563,7 @@ void PPU::tick(){
                 // extract the tile number from the tile buffer at tile index
                 uint8_t tile_num = tile_buffer[tile_index];
                 // extract fine y from v register
-                uint8_t fine_y = (this->v & 0b11100000000000) >> 12;
+                uint8_t fine_y = (this->v & 0b111000000000000) >> 12;
                 // calculate the low byte
                 uint16_t high_addr;
                 if(bit_4){
@@ -739,7 +739,7 @@ void PPU::tick(){
                 // extract the tile number from the tile buffer at tile index
                 uint8_t tile_num = tile_buffer[tile_index];
                 // extract fine y from v register
-                uint8_t fine_y = (this->v & 0b11100000000000) >> 12;
+                uint8_t fine_y = (this->v & 0b111000000000000) >> 12;
                 // calculate the low byte
                 uint16_t low_addr;
                 if(bit_4){
@@ -760,7 +760,7 @@ void PPU::tick(){
                 // extract the tile number from the tile buffer at tile index
                 uint8_t tile_num = tile_buffer[tile_index];
                 // extract fine y from v register
-                uint8_t fine_y = (this->v & 0b11100000000000) >> 12;
+                uint8_t fine_y = (this->v & 0b111000000000000) >> 12;
                 // calculate the low byte
                 uint16_t high_addr;
                 if(bit_4){
