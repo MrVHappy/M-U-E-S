@@ -328,7 +328,9 @@ void PPU::tick(){
                 // calculate the 2 sprite pixel valye
                 uint8_t sprite_pixel = low_bit + (2 * high_bit);
                 // sprite 0 detection
-                if((sprite_pixel != 0) && (this->original_oam_index[i] == 0) && (pattern_val != 0) && (bit_3) && (screen_x < 255) && ((screen_x >= 8) || (bit_2 != 0))){
+                if((sprite_pixel != 0) && (this->original_oam_index[i] == 0) 
+                && (pattern_val != 0) && (bit_3) && (screen_x < 255) && 
+                ((screen_x >= 8) || ((bit_2 != 0) && (bit_1 != 0)))){
                     this->sprite_0_hit = true;
                     this->status = this->status | 0b1000000;
                 }
