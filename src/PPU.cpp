@@ -1328,6 +1328,12 @@ void PPU::reset_state(){
     this->v_blank = false;
     this->nmi = 0;
     this->nmi_output = 0;
+    this->sprite_eval_index = 0;
+    this->sprite_eval_byte = 0;
+    this->sprite_eval_2nd_oam_addr = 0;
+    this->sprite_eval_count = 0;
+    this->sprite_eval_oam_data = 0;
+    this->sprite_eval_copy_progress = 0;
 }
 
 void PPU::db_write_vram(uint16_t address, uint8_t value){
