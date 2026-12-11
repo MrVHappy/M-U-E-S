@@ -373,10 +373,7 @@ void PPU::tick(){
     // check if dot count is 64
     if(this->dot_count == 64){
         // preparation before sprite evaluation
-        for(int i = 0; i < this->sprite_oam.size(); i ++){
-            // clear sprite oam
-            this->sprite_oam[i] = 0xFF;
-        }
+        this->sprite_oam.fill(0xFF);
         // clear original sprite oam index
         this->original_oam_index.fill(0xFF);
     }
