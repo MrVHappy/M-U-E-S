@@ -68,6 +68,19 @@ class PPU{
         bool v_blank, nmi, nmi_output, sprite_overflow, sprite_0_hit, write_toggle;
         // link PPU to bus
         class BUS *bus;
+        // sprite evaluation members
+        // current primary index of oam_ram
+        uint8_t sprite_eval_index;
+        // current byte within sprite oam ram @ sprite eval index
+        uint8_t sprite_eval_byte;
+        // current write position in secondary oam (sprite_oam)
+        uint8_t sprite_eval_2nd_oam_addr;
+        // number of sprites selected (max 8)
+        uint8_t sprite_eval_count;
+        // holds the byte read from oam_ram
+        uint8_t sprite_eval_oam_data;
+        // tracks progress of copying a selected sprites's remaining bytes
+        uint8_t sprite_eval_copy_progress;
 
     public:
         // constructor:
