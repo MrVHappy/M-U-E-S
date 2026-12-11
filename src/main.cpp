@@ -9381,13 +9381,6 @@ int main(int argc, char*argv[]){
     ppu.set_dot_count(256);
     ppu.tick();
 
-    ppu.set_mask(0x08);
-    ppu.set_scan_ln_count(0);
-    ppu.set_v(0x7000);
-
-    ppu.set_dot_count(256);
-    ppu.tick();
-
     if(ppu.get_v() == 0x0021){
         std::cout << "PASS" << std::endl;
     }
@@ -9418,6 +9411,106 @@ int main(int argc, char*argv[]){
     else{
         std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
         std::cout << "EXPECTED: " << 0x0801 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 7" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+    ppu.set_v(0x73E0);
+
+    ppu.set_dot_count(256);
+    ppu.tick();
+
+    if(ppu.get_v() == 0x0001){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x0001 << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 8" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    ppu.set_mask(0x00);
+    ppu.set_scan_ln_count(0);
+    ppu.set_v(0x001F);
+
+    ppu.set_dot_count(8);
+    ppu.tick();
+
+    if(ppu.get_v() == 0x001F){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x001F << std::endl;
+        std::cout << "FAIL" << std::endl;
+    }
+
+    std::cout << "TEST 9" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(0);
+
+    ppu.set_v(0x73E2);
+    ppu.set_t(0x0415);
+
+    ppu.set_dot_count(257);
+    ppu.tick();
+
+    if(ppu.get_v() == 0x77F5){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x77F5 << std::endl;
+        std::cout << "FAIL" << std::endl; 
+    }
+
+    std::cout << "TEST 10" << std::endl;
+    nes.reset_state();
+    bus.reset_state();
+    rom.reset_cart();
+    ppu.reset_state();
+
+    rom.set_CHR(0);
+
+    ppu.set_mask(0x08);
+    ppu.set_scan_ln_count(261);
+
+    ppu.set_v(0x0415);
+    ppu.set_t(0x73A0);
+
+    ppu.set_dot_count(280);
+    ppu.tick();
+
+    if(ppu.get_v() == 0x77B5){
+        std::cout << "PASS" << std::endl;
+    }
+    else{
+        std::cout << "V REGISTER: " << static_cast<int>(ppu.get_v()) << std::endl;
+        std::cout << "EXPECTED: " << 0x77B5 << std::endl;
         std::cout << "FAIL" << std::endl;
     }
     return 0;
