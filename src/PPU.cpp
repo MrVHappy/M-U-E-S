@@ -378,6 +378,13 @@ void PPU::tick(){
         this->original_oam_index.fill(0xFF);
     }
 
+    if((this->dot_count < 64) && (this->dot_count % 2 == 0)){
+        // get the target index
+        int target_index = (this->dot_count / 2) - 1;
+        // clear sprite_oam @ target index
+        this->sprite_oam[target_index] == 0xFF;
+    }
+
     // check if dot count is between 65-256
     if((this->dot_count >= 65) && (this->dot_count < 257)){
         // sprite evaluation
