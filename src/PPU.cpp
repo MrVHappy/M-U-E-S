@@ -11,12 +11,24 @@ PPU::PPU(BUS *bus){
 }
 
 void PPU::tick(){
+    // MASK BITS
     // get bit 4 from the mask register
     bool bit_4 = static_cast<bool>((this->mask & 0b10000) >> 4);
     // get bit 3 from mask 
     bool bit_3 = static_cast<bool>((this->mask & 0b01000) >> 3);
     // get bit 2 from mask
     bool bit_2 = static_cast<bool>((this->mask & 0b0100) >> 2);
+    // get bit 1 from the mask register
+    bool bit_1 = static_cast<bool>((this->mask & 0b10) >> 1);
+
+    // this checks whether the leftmost sprites can be rendered
+    uint8_t start_dot = 9;
+    // check if bit 1 is 1
+    if(bit_1){
+        // allow first 8 pixels to be rendered
+        start_dot = 1;
+    }
+
     uint8_t pattern_val = 0;
     // 1-239 rendering and 261 prerendering
     // also check to see if background or sprite rendering is enabled
@@ -143,7 +155,7 @@ void PPU::tick(){
         
         // only display for scanlines between 0-239 
         // when background rendering is enabled
-        if((this->scan_ln_count < 240) && (bit_3 == true)){
+        if((this->scan_ln_count < 240) && (bit_3 == true) && (this->dot_count >= start_dot)){
             // calculate the number of shifts
             int shift_num = 15 - this->fine_x;
             
@@ -275,16 +287,6 @@ void PPU::tick(){
                 }
             }
         }      
-    }
-
-    // get bit 1 from the mask register
-    bool bit_1 = static_cast<bool>((this->mask & 0b10) >> 1);
-    // this checks whether the leftmost sprites can be rendered
-    uint8_t start_dot = 9;
-    // check if bit 1 is 1
-    if(bit_1){
-        // allow first 8 pixels to be rendered
-        start_dot = 1;
     }
     // Sprite Pixel rendering
     if((this->scan_ln_count < 240) && (this->dot_count >= start_dot) && (bit_4 == true)){
