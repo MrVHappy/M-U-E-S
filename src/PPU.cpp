@@ -18,9 +18,9 @@ void PPU::tick(){
     // get bit 2 from mask
     bool bit_2 = static_cast<bool>((this->mask & 0b0100) >> 2);
     uint8_t pattern_val = 0;
-    // 1-239 rendering
-    // also check to see if background rendering is enabled
-    if((this->scan_ln_count < 240) && (this->dot_count >=1) && (this->dot_count < 257) && ((bit_3 == true) || (bit_4 == true))){
+    // 1-239 rendering and 261 prerendering
+    // also check to see if background or sprite rendering is enabled
+    if(((this->scan_ln_count < 240) || (this->scan_ln_count == 261)) && (this->dot_count >=1) && (this->dot_count < 257) && ((bit_3 == true) || (bit_4 == true))){
         // get the nametable tile address
         uint16_t address = 0x2000 | (this->v & 0x0FFF);
         // left shift low and high shift by 1
@@ -141,38 +141,42 @@ void PPU::tick(){
             }
         }
         
-        // calculate the number of shifts
-        int shift_num = 15 - this->fine_x;
-        
-        // shift low bit by shift num
-        uint8_t low_bit = this->low_shift >> shift_num;
-        // mask low_bit to get ride of left over data
-        low_bit = low_bit & 0b00000001;
-        // shift high bit by shift num
-        uint8_t high_bit = this->high_shift >> shift_num;
-        // mask high_bit to get ride of left over data
-        high_bit = high_bit & 0b00000001;
-        // calculate pattern value using high and low bit
-        pattern_val = low_bit + (high_bit * 2);
-        uint16_t palelet_val;
-        // check if the pattern value is 0
-        if(pattern_val == 0){
-            // uses a transparent or background pattern
-            palelet_val = 0x3F00;
+        // only display for scanlines between 0-239 
+        // when background rendering is enabled
+        if((this->scan_ln_count < 240) && (bit_3 == true)){
+            // calculate the number of shifts
+            int shift_num = 15 - this->fine_x;
+            
+            // shift low bit by shift num
+            uint8_t low_bit = this->low_shift >> shift_num;
+            // mask low_bit to get ride of left over data
+            low_bit = low_bit & 0b00000001;
+            // shift high bit by shift num
+            uint8_t high_bit = this->high_shift >> shift_num;
+            // mask high_bit to get ride of left over data
+            high_bit = high_bit & 0b00000001;
+            // calculate pattern value using high and low bit
+            pattern_val = low_bit + (high_bit * 2);
+            uint16_t palelet_val;
+            // check if the pattern value is 0
+            if(pattern_val == 0){
+                // uses a transparent or background pattern
+                palelet_val = 0x3F00;
+            }
+            else{
+                // calculate palelet_val using pal state and pattern value
+                palelet_val = 0x3F00 + this->pal_state * 4 + pattern_val;
+            }
+            uint8_t colour_byte;
+            // get the colour byte from PAL RAM using the pallet val 
+            colour_byte = this->read_pal_ram(palelet_val);
+            // get the x coordinate
+            uint8_t x = this->dot_count -1;
+            // get the y coordinate
+            uint8_t y = this->scan_ln_count;
+            // store colour byte in the frame buffer
+            this->frame_buffer[y][x] = colour_byte;
         }
-        else{
-            // calculate palelet_val using pal state and pattern value
-            palelet_val = 0x3F00 + this->pal_state * 4 + pattern_val;
-        }
-        uint8_t colour_byte;
-        // get the colour byte from PAL RAM using the pallet val 
-        colour_byte = this->read_pal_ram(palelet_val);
-        // get the x coordinate
-        uint8_t x = this->dot_count -1;
-        // get the y coordinate
-        uint8_t y = this->scan_ln_count;
-        // store colour byte in the frame buffer
-        this->frame_buffer[y][x] = colour_byte;
 
         // check if the tile fetch sequence is at 7
         if(tile_fetch_seq == 7){
