@@ -11,6 +11,8 @@ PPU::PPU(BUS *bus){
 }
 
 void PPU::tick(){
+    // get bit 4 from the mask register
+    bool bit_4 = static_cast<bool>((this->mask & 0b10000) >> 4);
     // get bit 3 from mask 
     bool bit_3 = static_cast<bool>((this->mask & 0b01000) >> 3);
     // get bit 2 from mask
@@ -18,7 +20,7 @@ void PPU::tick(){
     uint8_t pattern_val = 0;
     // 1-239 rendering
     // also check to see if background rendering is enabled
-    if((this->scan_ln_count < 240) && (this->dot_count >=1) && (this->dot_count < 257) && (bit_3 == true)){
+    if((this->scan_ln_count < 240) && (this->dot_count >=1) && (this->dot_count < 257) && ((bit_3 == true) || (bit_4 == true))){
         // get the nametable tile address
         uint16_t address = 0x2000 | (this->v & 0x0FFF);
         // left shift low and high shift by 1
@@ -270,8 +272,7 @@ void PPU::tick(){
             }
         }      
     }
-    // get bit 4 from the mask register
-    bool bit_4 = static_cast<bool>((this->mask & 0b10000) >> 4);
+
     // get bit 1 from the mask register
     bool bit_1 = static_cast<bool>((this->mask & 0b10) >> 1);
     // this checks whether the leftmost sprites can be rendered
