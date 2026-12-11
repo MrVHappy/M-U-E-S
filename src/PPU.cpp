@@ -28,6 +28,13 @@ void PPU::tick(){
         // allow first 8 pixels to be rendered
         start_dot = 1;
     }
+    // this checks whether the leftmost background tiles can be rendered
+    uint8_t start_dot_bg = 9;
+    // check if bit 2 is 1
+    if(bit_2){
+        // allow first 8 pixels to be rendered
+        start_dot_bg = 1;
+    }
 
     uint8_t pattern_val = 0;
     // 1-239 rendering and 261 prerendering
@@ -155,7 +162,7 @@ void PPU::tick(){
         
         // only display for scanlines between 0-239 
         // when background rendering is enabled
-        if((this->scan_ln_count < 240) && (bit_3 == true) && (this->dot_count >= start_dot)){
+        if((this->scan_ln_count < 240) && (bit_3 == true) && (this->dot_count >= start_dot_bg)){
             // calculate the number of shifts
             int shift_num = 15 - this->fine_x;
             
